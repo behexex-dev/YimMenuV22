@@ -33,7 +33,10 @@ jobs:
           ren YimMenuV2.dll YimMenuV2-dev-${{github.sha}}.dll
           ren YimMenuV2.pdb YimMenuV2-dev-${{github.sha}}.pdb
         working-directory: build/
-
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
